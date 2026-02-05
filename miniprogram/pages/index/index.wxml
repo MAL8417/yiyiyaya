@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="shop-info" wx:if="{{shopInfo}}">
+    <image class="logo" src="{{shopInfo.logo_url}}" mode="aspectFill"></image>
+    <view class="info">
+      <text class="description text-ellipsis-2">{{shopInfo.description}}</text>
+      <view class="contact">
+        <text class="address text-ellipsis" wx:if="{{shopInfo.address}}">📍 {{shopInfo.address}}</text>
+        <text class="phone" wx:if="{{shopInfo.phone}}">📞 {{shopInfo.phone}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="category-tabs">
+    <scroll-view class="scroll-view" scroll-x>
+      <view class="tab-item {{selectedCategory === '' ? 'active' : ''}}" bindtap="selectCategory" data-code="">
+        <text class="tab-text">全部</text>
+      </view>
+      <view class="tab-item {{selectedCategory === item.code ? 'active' : ''}}" wx:for="{{ageCategories}}" wx:key="code" bindtap="selectCategory" data-code="{{item.code}}">
+        <text class="tab-text">{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="recommended-section" wx:if="{{recommendedProducts.length > 0}}">
+    <view class="section-title">推荐商品</view>
+    <scroll-view class="recommended-scroll" scroll-x>
+      <view class="recommended-item" wx:for="{{recommendedProducts}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image class="product-image" src="{{item.main_image}}" mode="aspectFill" lazy-load></image>
+        <view class="product-info">
+          <text class="product-name text-ellipsis">{{item.name}}</text>
+          <text class="product-price">￥{{item.price}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="products-section">
+    <view class="section-title">全部商品</view>
+    <view class="products-grid">
+      <view class="product-card" wx:for="{{products}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image class="product-image" src="{{item.main_image}}" mode="aspectFill" lazy-load></image>
+        <view class="product-info">
+          <text class="product-name text-ellipsis-2">{{item.name}}</text>
+          <text class="product-specs text-ellipsis" wx:if="{{item.specs}}">{{item.specs}}</text>
+          <text class="product-price">￥{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{noMore}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,159 @@
+.page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+}
+
+.shop-info {
+  background-color: #FFFFFF;
+  padding: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.logo {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 8rpx;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.description {
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 1.5;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.address,
+.phone {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.category-tabs {
+  background-color: #FFFFFF;
+  padding: 20rpx 0;
+  margin-top: 20rpx;
+}
+
+.scroll-view {
+  white-space: nowrap;
+  padding: 0 20rpx;
+}
+
+.tab-item {
+  display: inline-block;
+  padding: 12rpx 24rpx;
+  margin-right: 20rpx;
+  background-color: #F5F5F5;
+  border-radius: 30rpx;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  background-color: #FF6B00;
+}
+
+.tab-text {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.tab-item.active .tab-text {
+  color: #FFFFFF;
+}
+
+.recommended-section {
+  background-color: #FFFFFF;
+  margin-top: 20rpx;
+  padding: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.recommended-scroll {
+  white-space: nowrap;
+}
+
+.recommended-item {
+  display: inline-block;
+  width: 200rpx;
+  margin-right: 20rpx;
+  vertical-align: top;
+}
+
+.recommended-item:last-child {
+  margin-right: 0;
+}
+
+.products-section {
+  padding: 20rpx;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.product-card {
+  background-color: #FFFFFF;
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.product-image {
+  width: 100%;
+  height: 340rpx;
+  display: block;
+}
+
+.product-info {
+  padding: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.product-name {
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 1.4;
+}
+
+.product-specs {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.product-price {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF6B00;
+}
+
+.loading-more,
+.no-more {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999999;
+  font-size: 28rpx;
+}

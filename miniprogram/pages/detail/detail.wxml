@@ -1,0 +1,53 @@
+<view class="page" wx:if="{{product}}">
+  <view class="image-swiper">
+    <swiper class="swiper" indicator-dots autoplay interval="3000" current="{{currentImageIndex}}">
+      <swiper-item wx:for="{{product.images}}" wx:key="id">
+        <image class="product-image" src="{{item.image_url}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}" />
+      </swiper-item>
+    </swiper>
+    <view class="image-indicator">{{currentImageIndex + 1}}/{{product.images.length}}</view>
+  </view>
+
+  <view class="product-info">
+    <view class="price-row">
+      <text class="price">￥{{product.price}}</text>
+      <text class="specs" wx:if="{{product.specs}}">{{product.specs}}</text>
+    </view>
+    <text class="name">{{product.name}}</text>
+    <text class="description" wx:if="{{product.description}}">{{product.description}}</text>
+  </view>
+
+  <view class="shop-info" wx:if="{{shopInfo}}">
+    <view class="shop-header">
+      <image class="logo" src="{{shopInfo.logo_url}}" mode="aspectFill"></image>
+      <text class="shop-name">XX童装店</text>
+    </view>
+    <view class="shop-details">
+      <text class="detail-item" wx:if="{{shopInfo.address}}">📍 {{shopInfo.address}}</text>
+      <text class="detail-item" wx:if="{{shopInfo.phone}}">📞 {{shopInfo.phone}}</text>
+      <text class="detail-item" wx:if="{{shopInfo.business_hours}}">⏰ {{shopInfo.business_hours}}</text>
+    </view>
+  </view>
+
+  <view class="contact-section">
+    <button class="contact-btn wechat" open-type="contact" wx:if="{{shopInfo.wechat_qr_url}}">
+      <text class="btn-icon">💬</text>
+      <text class="btn-text">联系店主</text>
+    </button>
+    <button class="contact-btn phone" bindtap="makePhoneCall" wx:if="{{shopInfo.phone}}">
+      <text class="btn-icon">📞</text>
+      <text class="btn-text">拨打电话</text>
+    </button>
+  </view>
+
+  <view class="share-section" wx:if="{{shopInfo.share_cover_url}}">
+    <button class="share-btn" open-type="share">
+      <text class="btn-icon">📤</text>
+      <text class="btn-text">分享给好友</text>
+    </button>
+  </view>
+</view>
+
+<view class="loading" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

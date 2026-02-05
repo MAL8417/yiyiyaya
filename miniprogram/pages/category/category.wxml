@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="category-container">
+    <view class="age-sidebar">
+      <view class="sidebar-item {{selectedAge === '' ? 'active' : ''}}" bindtap="selectAge" data-code="">
+        <text class="sidebar-text">全部</text>
+      </view>
+      <view class="sidebar-item {{selectedAge === item.code ? 'active' : ''}}" wx:for="{{ageCategories}}" wx:key="code" bindtap="selectAge" data-code="{{item.code}}">
+        <text class="sidebar-text">{{item.name}}</text>
+      </view>
+    </view>
+
+    <view class="type-content">
+      <view class="type-item" wx:for="{{typeCategories}}" wx:key="code" bindtap="selectType" data-code="{{item.code}}">
+        <image class="type-icon" src="{{item.icon_url}}" mode="aspectFit"></image>
+        <text class="type-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="products-section" wx:if="{{products.length > 0}}">
+    <view class="products-grid">
+      <view class="product-card" wx:for="{{products}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image class="product-image" src="{{item.main_image}}" mode="aspectFill" lazy-load></image>
+        <view class="product-info">
+          <text class="product-name text-ellipsis-2">{{item.name}}</text>
+          <text class="product-specs text-ellipsis" wx:if="{{item.specs}}">{{item.specs}}</text>
+          <text class="product-price">￥{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{noMore}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{products.length === 0 && !loading}}">
+    <text class="empty-text">暂无商品</text>
+  </view>
+</view>

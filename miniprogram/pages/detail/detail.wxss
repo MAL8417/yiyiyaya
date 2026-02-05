@@ -1,0 +1,195 @@
+.page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding-bottom: 120rpx;
+}
+
+.image-swiper {
+  position: relative;
+  width: 100%;
+  height: 750rpx;
+  background-color: #FFFFFF;
+}
+
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.image-indicator {
+  position: absolute;
+  bottom: 20rpx;
+  right: 20rpx;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #FFFFFF;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.product-info {
+  background-color: #FFFFFF;
+  padding: 30rpx;
+  margin-top: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.price {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #FF6B00;
+}
+
+.specs {
+  font-size: 28rpx;
+  color: #666666;
+  background-color: #F5F5F5;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  line-height: 1.5;
+}
+
+.description {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.6;
+}
+
+.shop-info {
+  background-color: #FFFFFF;
+  padding: 30rpx;
+  margin-top: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.shop-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.logo {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+}
+
+.shop-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.shop-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.detail-item {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.5;
+}
+
+.contact-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #FFFFFF;
+  padding: 20rpx;
+  display: flex;
+  gap: 20rpx;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.contact-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  font-size: 32rpx;
+  border: none;
+}
+
+.contact-btn.wechat {
+  background-color: #07C160;
+  color: #FFFFFF;
+}
+
+.contact-btn.phone {
+  background-color: #FF6B00;
+  color: #FFFFFF;
+}
+
+.btn-icon {
+  font-size: 36rpx;
+}
+
+.btn-text {
+  font-size: 28rpx;
+}
+
+.share-section {
+  position: fixed;
+  bottom: 128rpx;
+  right: 30rpx;
+}
+
+.share-btn {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: #FF6B00;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  border: none;
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 0, 0.3);
+}
+
+.share-btn .btn-icon {
+  font-size: 32rpx;
+}
+
+.share-btn .btn-text {
+  font-size: 20rpx;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-size: 28rpx;
+  color: #999999;
+}
